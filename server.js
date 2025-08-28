@@ -3,6 +3,7 @@ import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
 import path from "path";
+import { payload, inventory_check } from "./warehousedb.js";
 import { fileURLToPath } from "url";
 
 //instance
@@ -29,57 +30,43 @@ app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
 });
 
-app.post("/cars", async (req, res) => {
-  try {
-    const car = new Car(req.body);
-    const savedCar = await car.save();
-    res.status(201).json(savedCar);
-  } catch (error) {
-    res.status(400).json({ message: error.message });
-  }
-});
-
-// READ all cars (GET)
-app.get("/cars", async (req, res) => {
-  try {
-    const cars = await Car.find();
-    res.json(cars);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-});
-
-// READ one car by id (GET)
-app.get("/cars/:id", async (req, res) => {
-  try {
-    const car = await Car.findById(req.params.id);
-    if (!car) return res.status(404).json({ message: "Car not found" });
-    res.json(car);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-});
-
-// UPDATE car by id (PUT)
-app.put("", async (req, res) => {
-  try {
-    const updatedCar = await Car.findByIdAndUpdate(
-      req.params.id,
-      req.body,
-      { new: true } // return updated doc
+app.post("/api/create_location", async (req, res) => {
+  const {} = req.body;
+  const answer = storage;
+  if (location.find((l) => l.location_code)) {
+    return res.status(400).json({ error: " already existing" });
+  } else {
+    res.send(
+      `
+        <p>Success: True</p>
+        <p>message: Location created succesfully</p>
+        <p>Data:  <ul>
+         <li> location_code: ${l.location_code}</li>
+         <li> parent_location_code: ${l.parent_location_code}</li>
+         <li> type: ${answer}</li>
+        </ul>
+        `
     );
-    if (!updatedCar) return res.status(404).json({ message: "Car not found" });
-    res.json(updatedCar);
-  } catch (error) {
-    res.status(400).json({ message: error.message });
   }
 });
 
-// DELETE car by id (DELETE)
-app.delete("", async (req, res) => {
-  
+app.get("/api/warehouse/tree/:id", async (req, res) => {
+  const id = req.body;
+  const l = payload.location_code;
+
+  function addchild(id, l) {
+    const length = location_code.length;
+    while (length > 0) {}
+    let warehouse_code = {};
+    //to find the matching initial subset of warehouse code in location code.
+    if (location_code.match(warehouse_code)) {
+    } else {
+      throw error("");
+    }
+  }
 });
 
+app.post("/api/transactions/delivery", async (req, res) => {});
 
 const PORT = process.env.PORT || 8000;
 app.listen(PORT, () => console.log(`Server Started at PORT: ${PORT}`));
